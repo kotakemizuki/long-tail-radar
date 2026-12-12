@@ -1,0 +1,1 @@
+{"description":"Solana small-token risk screen built on CoinGecko onchain data. Long Tail hackathon, Trading and Financial Markets track.","engines":{"node":">=18"},"name":"long-tail-radar","private":true,"scripts":{"start":"node server.js","test":"node --test test/risk.test.js"},"version":"0.1.0"}

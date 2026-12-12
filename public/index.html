@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Radar: Solana small-token risk screen</title>
+<meta name="description" content="Screen trending and new Solana DEX pools with a transparent risk score built on CoinGecko onchain data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><circle cx="25" cy="9" r="2.4" fill="#f5b544"/></svg>
+    <div>
+      <h1>Long Tail Radar</h1>
+      <p>Solana small-token risk screen for traders who read the pool before the chart.</p>
+    </div>
+  </div>
+  <div class="topmeta">
+    <span class="pill">Network: Solana</span>
+    <span class="pill" id="freshness">Not loaded yet</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Find the pool. See the risk. Then decide.</h2>
+    <p>Every trending and newly created Solana pool from CoinGecko onchain data gets one transparent risk score from 0 to 100. Liquidity, volume, pool age, and 24h price move each contribute visible points. No black box, no buy signal, no invented numbers.</p>
+    <p class="attribution">Data by CoinGecko API</p>
+  </section>
+
+  <section id="setup" class="setup" hidden>
+    <h3>Setup needed: CoinGecko API key</h3>
+    <p id="setup-message"></p>
+    <ol>
+      <li>Claim the complimentary Analyst access from the Long Tail hackathon page, or use your own CoinGecko API key.</li>
+      <li>Copy <code>.env.example</code> to <code>.env</code> and set <code>COINGECKO_API_KEY</code>.</li>
+      <li>Restart with <code>npm start</code> and reload this page.</li>
+    </ol>
+    <p class="muted">Until a key is set, this page shows no pools. That is deliberate: a risk screen that fabricates market data is worse than an empty one.</p>
+  </section>
+
+  <section id="error" class="setup error" hidden>
+    <h3>CoinGecko request failed</h3>
+    <p id="error-message"></p>
+  </section>
+
+  <section id="board" hidden>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="stats" id="stats" aria-label="Board summary"></div>
+    <div class="controls" role="group" aria-label="Filters">
+      <label>Search pool or DEX
+        <input id="filter-search" type="search" placeholder="e.g. Fartcoin, Raydium">
+      </label>
+      <label>Source
+        <select id="filter-source">
+          <option value="all">Trending and new</option>
+          <option value="trending">Trending only</option>
+          <option value="new">New pools only</option>
+        </select>
+      </label>
+      <label>Minimum reserve (USD)
+        <select id="filter-reserve">
+          <option value="0">Any</option>
+          <option value="10000">$10k</option>
+          <option value="50000">$50k</option>
+          <option value="100000">$100k</option>
+        </select>
+      </label>
+      <label>Maximum risk score
+        <select id="filter-risk">
+          <option value="100">Any</option>
+          <option value="25">25, lower only</option>
+          <option value="50">50, moderate or better</option>
+          <option value="75">75, exclude extreme</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="risk">Risk, lowest first</option>
+          <option value="reserve">Reserve, highest first</option>
+          <option value="volume">24h volume, highest first</option>
+          <option value="age">Pool age, newest first</option>
+          <option value="change">24h change, biggest move</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="filter-watch" type="checkbox"> Watchlist only
+      </label>
+      <button id="refresh" type="button">Refresh data</button>
+      <button id="export" type="button" class="ghost">Export CSV</button>
+    </div>
+
+    <p class="summary" id="summary"></p>
+    <div class="tablewrap">
+      <table>
+        <caption class="sr">Solana DEX pools from CoinGecko onchain data with transparent risk scores. Data by CoinGecko API.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pool</th><th scope="col">DEX</th><th scope="col">Reserve</th><th scope="col">24h volume</th>
+            <th scope="col">24h change</th><th scope="col">Age</th><th scope="col">Risk score</th><th scope="col"><span class="sr">Details</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="attribution">Data by CoinGecko API. Reserve, volume, price change, and pool creation time are CoinGecko onchain fields for Solana DEX pools.</p>
+  </section>
+
+  <section class="method">
+    <h3>How the risk score works</h3>
+    <div class="cards">
+      <article><h4>Liquidity, 35 points</h4><p>Reserve in USD on a log scale. At or below $5k earns full points because a small sell can move the price hard. At or above $500k earns none.</p></article>
+      <article><h4>Volume, 25 points</h4><p>24h volume on a log scale from $1k to $250k, plus a turnover check. Volume many times the reserve looks churny and earns extra points.</p></article>
+      <article><h4>Pool age, 20 points</h4><p>Under one hour earns full points. Thirty days or older earns none. New pools have no track record, and the score says so.</p></article>
+      <article><h4>Price move, 20 points</h4><p>Absolute 24h change, linear to a 200 percent cap. A pool that already doubled or halved carries timing risk either way.</p></article>
+    </div>
+    <p class="muted">Bands: under 25 Lower, 25 to 49 Moderate, 50 to 74 High, 75 and above Extreme. If CoinGecko returns no value for a component, that component is marked missing and the total is rescaled over the available weights. The score is a screen, not financial advice.</p>
+    <p class="muted">Beyond the score, each pool is checked for warning flags from the same CoinGecko fields: sell pressure beating buy flow, a thin unique-trader base, fully diluted value far above the reserve, and churn turnover. Flags never change the score. They name what to verify on a Solana explorer before sizing a position. Star a pool to keep it on your watchlist, stored only in this browser.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Long Tail Radar, built for the Long Tail CoinGecko hackathon, Trading and Financial Markets track. Data by CoinGecko API.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

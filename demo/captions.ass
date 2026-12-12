@@ -1,0 +1,20 @@
+[Script Info]
+Title: Long Tail Radar demo captions
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans,30,&H00FFFFFF,&H000000FF,&H00000000,&HAA000000,1,0,0,0,100,100,0,0,3,2,0,2,60,60,28,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:12.00,Default,,0,0,0,,Small Solana tokens trend fast. The chart hides thin liquidity, churn volume, and pool age.
+Dialogue: 0,0:00:12.00,0:00:30.00,Default,,0,0,0,,Long Tail Radar scans 40 live Solana pools from CoinGecko onchain data. One transparent risk score, 0 to 100.
+Dialogue: 0,0:00:30.00,0:00:48.00,Default,,0,0,0,,Filter by minimum reserve and maximum risk. Forty pools become fourteen a small trader can actually exit.
+Dialogue: 0,0:00:48.00,0:01:04.00,Default,,0,0,0,,Now the other end. New pools, tiny reserves, extreme scores. This is where traders get trapped.
+Dialogue: 0,0:01:04.00,0:01:26.00,Default,,0,0,0,,Every score expands. Liquidity, volume, age, price move. The points add up, and the exit check shows 1 percent of reserve.
+Dialogue: 0,0:01:26.00,0:01:37.00,Default,,0,0,0,,No black box. No buy signal. Missing data is flagged, never invented.
+Dialogue: 0,0:01:37.00,0:01:44.50,Default,,0,0,0,,Find the pool. See the risk. Then decide. Data by CoinGecko API.
