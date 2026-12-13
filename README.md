@@ -8,7 +8,7 @@ Data by CoinGecko API.
 
 Live app: https://long-tail-radar-xi.vercel.app
 
-Demo video: https://youtu.be/R1ttx4w9_F0
+Demo video: https://youtu.be/gKXtpx8YAVQ
 
 ## Run it
 
