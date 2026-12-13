@@ -6,6 +6,10 @@ Trending and newly created Solana DEX pools are pulled from CoinGecko onchain da
 
 Data by CoinGecko API.
 
+Live app: https://long-tail-radar-xi.vercel.app
+
+Demo video: https://youtu.be/JG_2-C4LZ1k
+
 ## Run it
 
 Requirements: Node 18 or newer. No dependencies to install.
@@ -60,20 +64,15 @@ Resilience: if one CoinGecko feed fails, the board degrades to the other feed wi
 
 ## Screenshots
 
-Live board with real CoinGecko data, captured 10 Dec 2026 with the hackathon Analyst key. The board returned 40 Solana pools, 20 trending and 20 new:
+Live board with real CoinGecko data. The board returns 40 Solana pools, 20 trending and 20 new.
 
-- `screenshots/desktop-live.png` board sorted by risk, lowest first
-- `screenshots/desktop-live-why.png` one expanded pool showing all four score components
-- `screenshots/desktop-live-filtered.png` filters applied, minimum reserve $50k and maximum risk 50, 14 of 40 pools shown
-- `screenshots/mobile-live.png` mobile board view, table scrolls sideways inside its panel
-- `screenshots/desktop-polish-20261211.png` board after the 11 Dec polish round, warning-flag stat visible
-- `screenshots/desktop-polish-why-20261211.png` extreme pool expanded: main driver, four components, warning flag, exit check
-- `screenshots/mobile-polish-20261211.png` mobile board after polish
+![Long Tail Radar board with warning flags](screenshots/desktop-polish-20261211.png)
 
-Setup state without an API key, desktop and mobile, captured 10 Dec 2026:
+![Extreme pool expanded with score components](screenshots/desktop-polish-why-20261211.png)
 
-- `screenshots/desktop-setup.png`
-- `screenshots/mobile-setup.png`
+![Filters applied to the live board](screenshots/desktop-live-filtered.png)
+
+![Mobile board view](screenshots/mobile-polish-20261211.png)
 
 ## Demo script outline, 3 minutes
 
@@ -87,6 +86,8 @@ Setup state without an API key, desktop and mobile, captured 10 Dec 2026:
 ## Project layout
 
 - `server.js` Node standard library server, static UI plus `/api/radar`, 60 second cache
+- `api/` Vercel serverless wrappers for `/api/health` and `/api/radar`
+- `vercel.json` Vercel static output and security headers
 - `lib/coingecko.js` CoinGecko onchain client and response normalization
 - `lib/risk.js` transparent risk scoring
 - `public/` UI, no build step, no external assets
